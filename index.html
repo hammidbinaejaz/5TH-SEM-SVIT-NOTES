@@ -2,162 +2,195 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>5th Sem Notes ✎ SVIT · VTU — Answers, Notes, PYQs</title>
-  <meta name="description" content="5th semester SVIT / VTU study material — Software Engineering & Project Management · Computer Networks · Theory of Computation · UNIX System Programming · Research Methodology & IPR · Environmental Studies & E-Waste Management. Exam answers, module notes, PYQs and question banks. Preview & download free." />
-  <meta name="theme-color" content="#fbfaf5" />
+  <meta name="description" content="5th semester SVIT / VTU study material — Software Engineering & Project Management · Computer Networks · Theory of Computation · UNIX System Programming · Research Methodology & IPR · Environmental Studies & E-Waste Management. Exam answers, module notes, previous year papers and question banks. Read online or download free." />
+  <meta name="theme-color" content="#fbf8ef" />
   <meta name="color-scheme" content="light" />
   <meta property="og:title" content="5th Sem SVIT Notes ✎" />
-  <meta property="og:description" content="Software Engineering & Project Management · Computer Networks · Theory of Computation · UNIX System Programming · Research Methodology & IPR · Environmental Studies & E-Waste Management — answers, notes, PYQs & question banks in one sketchbook." />
+  <meta property="og:description" content="Software Engineering & Project Management · Computer Networks · Theory of Computation · UNIX System Programming · Research Methodology & IPR · Environmental Studies & E-Waste Management — answers, notes, past papers & question banks in one sketchbook." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Permanent+Marker&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Permanent+Marker&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EXV7TVH2K"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-3EXV7TVH2K');</script>
 </head>
 <body>
-  <!-- line-boil filter: re-seeded by JS so sketch lines wobble like hand-drawn animation -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="boil"><feTurbulence id="boilTurb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" /></filter>
-  </svg>
   <div class="scroll-ink" id="scrollInk"></div>
   <canvas id="ink" aria-hidden="true"></canvas>
 
-  <nav class="nav">
-    <div class="wrap">
-      <a class="brand" href="#top" aria-label="Home"><span class="brand-logo">5</span><span class="brand-txt">SVIT NOTES<small>sketchbook · 5th sem</small></span></a>
-      <div class="semtabs" id="semtabs" aria-label="Semesters"></div>
-      <div class="nav-actions">
-        <button class="search-pill" data-search aria-label="Search all files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg><span>search anything…</span><kbd>/</kbd></button>
-        <button class="icon-btn hide-sm" id="inkBtn" aria-label="Toggle pencil trail"></button>
-        <a class="icon-btn hide-sm" id="ghLink" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="SVIT Notes home">
+        <span class="brand-logo">✎</span>
+        <span class="brand-txt">SVIT Notes<small>5th semester</small></span>
+      </a>
+      <nav class="sems" id="semtabs" aria-label="Switch semester"></nav>
+      <div class="top-actions">
+        <button class="search-pill" data-search aria-label="Search notes"><svg viewBox="0 0 24 24"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="icon-btn hide-touch" id="inkBtn" aria-label="Toggle pencil trail"></button>
+        <a class="icon-btn hide-sm" id="ghLink" target="_blank" rel="noopener" aria-label="GitHub repository"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
       </div>
     </div>
-  </nav>
+  </header>
 
   <main id="top">
-    <header class="hero">
-      <div class="wrap">
-        <div class="doodle d-star" style="filter:url(#boil)"><svg viewBox="0 0 60 60"><path d="M30 4l6.5 17.5L55 23 40.5 35l5 19L30 43.5 14.5 54l5-19L5 23l18.5-1.5z"/></svg></div>
-        <div class="doodle d-plane" style="filter:url(#boil)"><svg viewBox="0 0 110 70"><path d="M4 40 L70 10 L56 60 L40 44 Z"/><path d="M40 44 L70 10"/><path d="M40 44 L38 58 L48 50"/><path d="M2 62 C 14 50, 22 66, 34 56" stroke-dasharray="4 6"/></svg></div>
-        <div class="hero-grid">
-          <div>
-            <div class="kicker"><span class="tag solid">SVIT · VTU</span><span class="tag">2022 scheme</span><span class="tag" id="sizeNote">…</span></div>
-            <h1 aria-label="5th semester">5<span class="sup">th</span><span class="sem">the <span class="boxed">SEM</span> sketchbook</span></h1>
-            <svg class="underline-draw" viewBox="0 0 520 26" style="filter:url(#boil)" aria-hidden="true"><path d="M4 16 C 90 4, 170 22, 260 12 S 420 4, 516 14 M 30 22 C 140 14, 300 24, 470 18" /></svg>
-            <p class="tagline">no more digging through <span class="strike">whatsapp groups<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 12 C 20 6, 40 16, 60 8 S 90 12, 98 6"/></svg></span>. it's all here &mdash; <span class="swap" id="swap"></span><span class="caret"></span></p>
-            <div class="cta">
-              <a class="btn solid" href="#answers" data-needs-ans>★ Exam Answers</a>
-              <a class="btn" href="#explore">✎ Explore Subjects</a>
-              <a class="btn" href="#pyqs">⧗ PYQ Vault</a>
-              <button class="btn ghost" data-search>⌕ Search <kbd>/</kbd></button>
-            </div>
-          </div>
-          <div class="stats" id="stats">
-          </div>
-        </div>
-        <div class="doodle d-bulb" style="filter:url(#boil)"><svg viewBox="0 0 50 72"><path d="M25 4C12 4 5 14 6 25c1 9 9 13 10 22h18c1-9 9-13 10-22 1-11-6-21-19-21z"/><path d="M17 54h16M18 61h14M21 68h8M19 30c3 4 9 4 12 0"/></svg></div>
-        <div class="recent" id="recent" aria-live="polite"></div>
-      </div>
-      <div class="tape" aria-hidden="true"><div class="track" id="tape"></div></div>
-    </header>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <p class="eyebrow">SVIT · VTU 2022 scheme</p>
+          <h1><span class="big">5<sup>th</sup></span><span class="line">Sem <mark class="hl">Notes</mark></span></h1>
+          <p class="lede">Answers, notes &amp; past papers for every subject — <span class="scrawl">sorted, ranked, ready to read.</span></p>
 
-    <section id="answers" data-needs-ans>
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-num solid">1</div>
-          <div><h2>Exam Answers <span class="u-scribble">first</span>.</h2><p>Module-wise answers ranked by PYQ + question-bank repetition. Tick them off as you finish — progress saves on this device.</p></div>
-          <div class="note"><svg viewBox="0 0 54 34"><path d="M50 4 C 34 2, 14 10, 8 28 M8 28 l-2 -10 M8 28 l9 -5"/></svg>start here</div>
+          <button class="search-big" data-search>
+            <svg viewBox="0 0 24 24"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg>
+            <span>Search… <em id="searchHint">e.g. “module 3 answers”</em></span>
+          </button>
+          <div class="recent" id="recent" aria-live="polite"></div>
+
+          <ol class="how">
+            <li><b>1</b><span>Pick a <u>subject</u></span></li>
+            <li><b>2</b><span>Choose answers, notes or papers</span></li>
+            <li><b>3</b><span>Tap <i class="ico-eye"></i> to read, <i class="ico-dl"></i> to save, ☐ to tick off</span></li>
+          </ol>
         </div>
+
+        <div class="hero-right">
+          <div class="pick-head"><span class="scrawl">pick your subject</span><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 8 C 24 4, 44 12, 52 32 M52 32 l-10 -3 M52 32 l1 -10"/></svg></div>
+          <div class="stickies" id="stickies"></div>
+        </div>
+      </div>
+      <div class="doodle d-star" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 4l6.5 17.5L55 23 40.5 35l5 19L30 43.5 14.5 54l5-19L5 23l18.5-1.5z"/></svg></div>
+      <div class="doodle d-bulb" aria-hidden="true"><svg viewBox="0 0 50 72"><path d="M25 4C12 4 5 14 6 25c1 9 9 13 10 22h18c1-9 9-13 10-22 1-11-6-21-19-21z"/><path d="M17 54h16M18 61h14M21 68h8M19 30c3 4 9 4 12 0"/></svg></div>
+    </section>
+
+    <!-- ============ ANSWERS ============ -->
+    <section id="answers" class="sec" data-needs-ans>
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">1</span>
+          <div>
+            <h2>Exam answers <span class="tape-word">start here</span></h2>
+            <p>Module-wise answers ranked by how often they're asked. Tick each one when done — your progress is saved on this device.</p>
+          </div>
+        </header>
         <div class="packs" id="packs"></div>
       </div>
     </section>
 
-    <section id="explore">
+    <!-- ============ SUBJECTS ============ -->
+    <section id="explore" class="sec">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-num">2</div>
-          <div><h2>Subject Explorer</h2><p>Every notes set, slide deck, handwritten scan and paper — filter by type & module, preview in-page, grab single PDFs or zip a whole filter.</p></div>
-        </div>
-        <div class="subj-tabs" id="subjTabs" role="tablist"></div>
-        <div class="subj-banner sk" id="subjBanner"></div>
-        <div class="filters" id="catChips"></div>
-        <div class="filters" id="modChips"></div>
-        <div class="grid" id="grid"></div>
+        <header class="sec-head">
+          <span class="sec-num">2</span>
+          <div>
+            <h2>Browse a subject</h2>
+            <p>Everything for one subject in one place. Use the filters to narrow it down by type or module.</p>
+          </div>
+        </header>
+        <div class="tabs-row" id="subjTabs" role="tablist" aria-label="Subjects"></div>
+        <div class="banner" id="subjBanner"></div>
+        <div class="filter-row" id="catChips" aria-label="Filter by type"></div>
+        <div class="filter-row" id="modChips" aria-label="Filter by module"></div>
+        <div class="files" id="grid"></div>
       </div>
     </section>
 
-    <section id="pyqs">
+    <!-- ============ PAPERS ============ -->
+    <section id="pyqs" class="sec">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-num solid">3</div>
-          <div><h2>PYQ Vault</h2><p><b id="pyqCount">0</b> VTU papers, schemes &amp; internals — every subject × every exam session on one sheet. Dashed stamps = solutions.</p></div>
-          <div class="note"><svg viewBox="0 0 54 34"><path d="M4 6 C 20 4, 40 10, 46 28 M46 28 l-9 -4 M46 28 l2 -10"/></svg>solve, don't just read</div>
-        </div>
-        <div class="vault reveal" id="vault"></div>
+        <header class="sec-head">
+          <span class="sec-num">3</span>
+          <div>
+            <h2>Past papers</h2>
+            <p><b id="pyqCount">0</b> VTU papers, model papers &amp; internals — sorted by exam session, newest first. <span class="dash-note">Dashed = with solutions.</span></p>
+          </div>
+        </header>
+        <div class="vault" id="vault"></div>
       </div>
     </section>
 
-    <section id="qbank">
+    <!-- ============ QUESTION BANKS ============ -->
+    <section id="qbank" class="sec">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-num">4</div>
-          <div><h2>Question Banks</h2><p>Important-question sets kept separate from the PYQs, so you know exactly what you're practising.</p></div>
-        </div>
+        <header class="sec-head">
+          <span class="sec-num">4</span>
+          <div>
+            <h2>Question banks</h2>
+            <p>Important-question sets — kept separate from past papers so you know what you're practising.</p>
+          </div>
+        </header>
         <div class="qgrid" id="qgrid"></div>
       </div>
     </section>
 
-    <section id="sems">
+    <!-- ============ SHELF ============ -->
+    <section id="sems" class="sec">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-num solid">5</div>
-          <div><h2>The Whole Shelf</h2><p>Every semester's sketchbook — notes, papers and answers from 3rd to 7th.</p></div>
-        </div>
+        <header class="sec-head">
+          <span class="sec-num">5</span>
+          <div>
+            <h2>Other semesters</h2>
+            <p>Every semester's sketchbook — 3rd to 7th.</p>
+          </div>
+        </header>
         <div class="books" id="books"></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
+  <footer class="foot">
+    <div class="wrap foot-in">
       <div>
-        <div class="big">made with ☕︎ &amp; ✎<br/>for the 5th sem gang.</div>
-        <p>Helped you? Drop a ★ on the repo &amp; share it with your class.</p>
+        <p class="foot-big">made with ☕︎ &amp; ✎ for the 5th sem gang.</p>
+        <p>Missing a file or found a broken link? Mail me — <a class="mail" href="mailto:hamidbinaejaz@gmail.com">hamidbinaejaz@gmail.com</a></p>
       </div>
-      <div class="links">
+      <div class="foot-links">
         <a class="btn solid" data-gh target="_blank" rel="noopener">★ Star on GitHub</a>
-        <a class="btn" data-issues target="_blank" rel="noopener">✉ Report a broken file</a>
-        <a class="btn ghost" href="#top">↑ Back to top</a>
+        <a class="btn" href="mailto:hamidbinaejaz@gmail.com">✉ Email</a>
       </div>
     </div>
   </footer>
 
-  <button class="fab" id="fab" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.2l18.6-8-4.3 17.4-5.5-5.1-3 3.9-.3-5.6z"/><path d="M8 13.8l13-10.6"/></svg></button>
+  <!-- mobile dock -->
+  <nav class="dock" aria-label="Quick navigation">
+    <a href="#answers" data-needs-ans><i class="d-ico">★</i><span>Answers</span></a>
+    <a href="#explore"><i class="d-ico">✎</i><span>Subjects</span></a>
+    <a href="#pyqs"><i class="d-ico">⧗</i><span>Papers</span></a>
+    <button data-search><i class="d-ico">⌕</i><span>Search</span></button>
+  </nav>
+
+  <button class="fab" id="fab" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M2.5 11.2l18.6-8-4.3 17.4-5.5-5.1-3 3.9-.3-5.6z"/><path d="M8 13.8l13-10.6"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="modal" id="viewerModal" role="dialog" aria-modal="true" aria-label="PDF preview">
-    <div class="viewer sk" tabindex="-1">
+    <div class="viewer" tabindex="-1">
       <div class="viewer-bar">
-        <button class="icon-btn" id="vPrev" aria-label="Previous file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5c-2.6 2.4-5 4.9-7.3 7.5 2.3 2.6 4.8 5 7.3 7.4"/></svg></button>
-        <button class="icon-btn" id="vNext" aria-label="Next file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5c2.6 2.4 5 4.9 7.3 7.5-2.3 2.6-4.8 5-7.3 7.4"/></svg></button>
+        <button class="icon-btn" id="vPrev" aria-label="Previous file"><svg viewBox="0 0 24 24"><path d="M15 4.5c-2.6 2.4-5 4.9-7.3 7.5 2.3 2.6 4.8 5 7.3 7.4"/></svg></button>
+        <button class="icon-btn" id="vNext" aria-label="Next file"><svg viewBox="0 0 24 24"><path d="M9 4.5c2.6 2.4 5 4.9 7.3 7.5-2.3 2.6-4.8 5-7.3 7.4"/></svg></button>
         <div class="ttl" id="vTitle"></div>
         <a class="btn sm" id="vOpen" target="_blank" rel="noopener">↗ New tab</a>
         <a class="btn sm solid" id="vDl" download>⬇ Download</a>
-        <button class="icon-btn" id="vClose" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5.3c4.6 4.3 9.2 9 14 13.6M18.8 5c-4.5 4.7-9 9.4-13.7 14"/></svg></button>
+        <button class="icon-btn" id="vClose" aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="M5 5.3c4.6 4.3 9.2 9 14 13.6M18.8 5c-4.5 4.7-9 9.4-13.7 14"/></svg></button>
       </div>
       <div class="viewer-frame"><div class="loading" id="vLoading"><span>flipping pages… ✎</span></div><iframe id="vFrame" title="PDF preview"></iframe></div>
     </div>
   </div>
 
   <div class="modal" id="paletteModal" role="dialog" aria-modal="true" aria-label="Search">
-    <div class="palette sk">
-      <div class="palette-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg><input id="pIn" type="text" placeholder="try: bda m3 · cns pyq · lab…" autocomplete="off" spellcheck="false" aria-label="Search files" /></div>
+    <div class="palette">
+      <div class="palette-in">
+        <svg viewBox="0 0 24 24"><path d="M10.5 3.6c4-.2 6.9 2.9 6.7 6.8-.2 3.7-3.2 6.4-6.9 6.3-3.8-.2-6.6-3.2-6.4-7 .2-3.4 3-6 6.6-6.1z"/><path d="M15.6 15.8l5 4.9"/></svg>
+        <input id="pIn" type="search" enterkeyhint="go" placeholder="Search subject, module, paper…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search files" />
+        <button class="icon-btn" id="pClose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M5 5.3c4.6 4.3 9.2 9 14 13.6M18.8 5c-4.5 4.7-9 9.4-13.7 14"/></svg></button>
+      </div>
+      <div class="palette-chips" id="pChips"></div>
       <ul class="palette-list" id="pList" role="listbox"></ul>
-      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+      <div class="palette-foot hide-touch"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
     </div>
   </div>
 
