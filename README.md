@@ -9,7 +9,7 @@
 | **Software Engineering & Project Management** | BCS501 | 11 |
 | **Computer Networks** | BCS502 | 15 |
 | **Theory of Computation** | BCS503 | 10 |
-| **UNIX System Programming** | BCS515C | 9 |
+| **UNIX System Programming** | BCS515C | 8 |
 | **Research Methodology & IPR** | BRMK557 | 7 |
 | **Environmental Studies & E-Waste Management** | BCS508 | 10 |
 
@@ -53,7 +53,7 @@ Question-Banks/<SUBJECT>/ important-question sets
 
 ### UNIX — UNIX System Programming (BCS515C)
 
-**Notes:** [Module 1 · Notes](UNIX/Notes/UNIX-Module-1-Notes.pdf) · [Module 2 · Notes](UNIX/Notes/UNIX-Module-2-Notes.pdf) · [Module 3 · Notes](UNIX/Notes/UNIX-Module-3-Notes.pdf) · [Module 4 · Notes](UNIX/Notes/UNIX-Module-4-Notes.pdf) · [Module 5 · Notes](UNIX/Notes/UNIX-Module-5-Notes.pdf)
+**Notes:** [Module 1 · Notes](UNIX/Notes/UNIX-Module-1-Notes.pdf) · [Module 2 · Notes](UNIX/Notes/UNIX-Module-2-Notes.pdf) · [Module 3 · Notes](UNIX/Notes/UNIX-Module-3-Notes.pdf) · [Module 4 · Notes](UNIX/Notes/UNIX-Module-4-Notes.pdf)
 
 **Question Banks:** [Question Bank](Question-Banks/UNIX/UNIX-Question-Bank.pdf) · [Important Questions](Question-Banks/UNIX/UNIX-Important-Questions.pdf)
 
